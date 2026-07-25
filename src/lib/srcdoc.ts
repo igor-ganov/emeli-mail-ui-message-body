@@ -25,7 +25,9 @@ export const buildSrcdoc = (bodyHtml: string, options: SrcdocOptions = {}): stri
     '<meta charset="utf-8">',
     `<meta http-equiv="Content-Security-Policy" content="${csp}">`,
     '<base target="_blank">',
-    '<style>body{font:14px/1.5 system-ui,sans-serif;margin:8px;color:#111}img{max-width:100%;height:auto}a{color:#0b6bcb}</style>',
+    // Emails assume a light canvas; force white so their dark text stays legible
+    // regardless of the host app's theme.
+    '<style>html,body{background:#fff;color:#111}body{font:14px/1.5 system-ui,sans-serif;margin:8px}img{max-width:100%;height:auto}a{color:#0b6bcb}</style>',
     '</head><body>',
     bodyHtml,
     '</body></html>',
